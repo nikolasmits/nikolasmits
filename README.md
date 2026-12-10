@@ -13,7 +13,7 @@
 - <b>Connected Bioreactor Control System</b>
   - [Remote monitoring and control of a small-scale bioreactor](https://github.com/nikolasmits/nikolasmits/tree/main/bioreactor-control-system)
 - <b>Robotic Surgical Tool Design</b>
-  - [Conformal tool design, surgical planning](https://github.com/nikolasmits/nikolasmits/tree/main/bioreactor-control-system)
+  - [Conformal tool design, surgical planning](https://github.com/nikolasmits/nikolasmits/tree/main/robotic-surgical-tool-design)
 
 <h2>👨‍💻 ML & DL Projects:</h2>
 
