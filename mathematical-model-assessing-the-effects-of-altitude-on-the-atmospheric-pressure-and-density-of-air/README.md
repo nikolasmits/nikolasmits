@@ -13,7 +13,7 @@ The project progressed through five connected models:
 ## Project Context
 This was completed for **ENGF0003 Coursework 1 (2022–2023)**. The coursework brief framed the problem around the question:
 
-**How does altitude affect the atmospheric pressure and the air that we breathe?** :contentReference[oaicite:3]{index=3}
+**How does altitude affect the atmospheric pressure and the air that we breathe?**
 
 The engineering motivation was linked to the effect of high altitude on football performance, including reduced aerobic power due to lower oxygen availability and changes in air-density-related behaviour. The brief required five linked models and a MATLAB comparison of the final pressure expressions. :contentReference[oaicite:4]{index=4}
 
@@ -29,12 +29,12 @@ This appears to be an individual coursework project, and the submitted report is
 The core research question was how altitude affects:
 - **atmospheric pressure**
 - **air density**
-- and therefore the physical conditions experienced by people and moving bodies at high altitude. :contentReference[oaicite:6]{index=6}
+- and therefore the physical conditions experienced by people and moving bodies at high altitude.
 
 The project treated this as a modelling exercise in which different assumptions were introduced gradually and then compared. This is an important strength of the work: rather than jumping immediately to one formula, the coursework builds a hierarchy of models, each with clearer physical meaning and increasingly realistic assumptions.
 
 ## Model 1: Pressure Variation from the Ideal Gas Law
-The first model starts from the **ideal gas law**, relating pressure \(P\), density \(\rho\), gas constant \(R\), and temperature \(T\). The report uses this to study how a small change in air density leads to a corresponding change in pressure and constructs linear approximations for finite density steps. :contentReference[oaicite:7]{index=7}
+The first model starts from the **ideal gas law**, relating pressure \(P\), density \(\rho\), gas constant \(R\), and temperature \(T\). The report uses this to study how a small change in air density leads to a corresponding change in pressure and constructs linear approximations for finite density steps.
 
 A key idea here is that, with temperature held constant, pressure is directly proportional to density. This provides the first physical link between the air we breathe and the atmospheric pressure experienced at different conditions.
 
@@ -62,7 +62,7 @@ The report derives the linear form:
 P(z) = P_0 - \rho g z
 \]
 
-under the assumption of constant density, and plots it graphically. :contentReference[oaicite:10]{index=10}
+under the assumption of constant density, and plots it graphically.
 
 ## Model 4: Linking Pressure, Density, and Altitude
 The fourth model combines:
@@ -76,13 +76,13 @@ This is a particularly good modelling step because it removes the oversimplifyin
 ## Model 5: Including Altitude-Dependent Temperature
 The final and most realistic model recognises that **temperature is not constant with altitude**. The report uses experimental temperature data up to 10 km altitude to define a temperature function \(T(z)\), then substitutes this into the pressure-altitude equations and compares the result with the simpler constant-temperature case. 
 
-The report derives a temperature-dependent pressure function and contrasts it against the constant-temperature exponential-style pressure expression. This is the key modelling contribution of the project, because it shows how changing assumptions changes the predicted atmospheric-pressure profile. :contentReference[oaicite:13]{index=13}
+The report derives a temperature-dependent pressure function and contrasts it against the constant-temperature exponential-style pressure expression. This is the key modelling contribution of the project, because it shows how changing assumptions changes the predicted atmospheric-pressure profile.
 
 ## MATLAB Implementation
 The uploaded MATLAB code implements the final comparison by defining:
 - `P1` as the **temperature-dependent** pressure model
 - `P2` as the **constant-temperature** pressure model
-- and plotting both as a function of altitude from **0 to 10 km**. :contentReference[oaicite:14]{index=14}
+- and plotting both as a function of altitude from **0 to 10 km**.
 
 The resulting graph shows that both pressure models decrease with altitude, but the **constant-temperature model decreases more steeply** than the temperature-dependent one. That matches the conclusion given in the coursework report. 
 
