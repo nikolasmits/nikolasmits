@@ -14,23 +14,23 @@ The final system combined:
 to reconstruct the original intelligible audio signal from a scrambled recording. 
 
 ## Project Context
-This project was completed as **Scenario X: Real-Time Audio Descrambler using FPGA**. The scenario required students to analyse provided `original.wav` and `scrambled.wav` files, determine how the scrambling had been performed, and then implement a real-time hardware descrambler using the **DE0 Nano FPGA** and supporting external circuitry. :contentReference[oaicite:3]{index=3}
+This project was completed as **Scenario X: Real-Time Audio Descrambler using FPGA**. The scenario required students to analyse provided `original.wav` and `scrambled.wav` files, determine how the scrambling had been performed, and then implement a real-time hardware descrambler using the **DE0 Nano FPGA** and supporting external circuitry. :
 
 The briefing also required:
 - examination of the signals in both **time** and **frequency** domains
 - design of appropriate **digital filters**
-- and implementation of supporting **analogue circuitry**, including a DAC output stage and analogue filtering. :contentReference[oaicite:4]{index=4}
+- and implementation of supporting **analogue circuitry**, including a DAC output stage and analogue filtering. :
 
 ## My Contribution
 This was a group project, and the uploaded presentation identifies the team members. My contribution focused on the **signal-processing strategy and system implementation reasoning**, including the descrambling chain, filtering concept, and hardware flow from ADC through FPGA processing to DAC and analogue reconstruction.
 
-The project demonstrates my ability to combine DSP reasoning with real hardware constraints, especially when translating a MATLAB signal-processing idea into an FPGA-compatible real-time design. :contentReference[oaicite:5]{index=5}
+The project demonstrates my ability to combine DSP reasoning with real hardware constraints, especially when translating a MATLAB signal-processing idea into an FPGA-compatible real-time design. :
 
 ## The Scrambling Method
 The uploaded “How to descramble” notes explain the scrambling process clearly:
 - the original audio spectrum was **flipped around 3.5 kHz**
 - and an additional **8 kHz sine tone** was added.  
-The flipped spectrum itself was produced using **single-sideband modulation** with a **7 kHz sine wave**, followed by selection of the **lower sideband**. :contentReference[oaicite:6]{index=6}
+The flipped spectrum itself was produced using **single-sideband modulation** with a **7 kHz sine wave**, followed by selection of the **lower sideband**. :
 
 This is what made the message unintelligible: the useful speech spectrum was inverted, and a strong narrowband tone was also inserted.
 
@@ -39,7 +39,7 @@ The same notes define the correct recovery process:
 
 1. **Remove the 8 kHz tone** using a digital **band-stop / notch filter**
 2. **Multiply the filtered signal by a 7 kHz sine wave**
-3. Use a **low-pass filter** to reject the unwanted upper sideband and keep the desired lower-frequency output, which corresponds to the original message. :contentReference[oaicite:7]{index=7}
+3. Use a **low-pass filter** to reject the unwanted upper sideband and keep the desired lower-frequency output, which corresponds to the original message. :
 
 This is a strong engineering point because it shows a clear understanding of the relationship between:
 - time-domain multiplication
@@ -55,7 +55,7 @@ The uploaded MATLAB script shows the workflow used to analyse and reconstruct th
 - generates a **7 kHz sine wave**
 - multiplies the filtered signal by that sine wave
 - applies a **low-pass filter**
-- and then compares the scrambled and descrambled spectra. :contentReference[oaicite:8]{index=8}
+- and then compares the scrambled and descrambled spectra. :
 
 That is a particularly strong part of the project because it demonstrates a full DSP prototyping pipeline:
 - analyse first in software
@@ -63,7 +63,7 @@ That is a particularly strong part of the project because it demonstrates a full
 - then move towards real-time hardware implementation.
 
 ## Digital Band-Stop Filter
-The group presentation states that the scrambled signal had its highest power at **8 kHz**, and that an **8 kHz digital band-stop filter** was therefore designed in MATLAB using `filterDesigner`. The team chose an **FIR band-stop filter** because of its stability, even though it uses more FPGA resources than an IIR design. :contentReference[oaicite:9]{index=9}
+The group presentation states that the scrambled signal had its highest power at **8 kHz**, and that an **8 kHz digital band-stop filter** was therefore designed in MATLAB using `filterDesigner`. The team chose an **FIR band-stop filter** because of its stability, even though it uses more FPGA resources than an IIR design. :
 
 That is a good design trade-off for FPGA work:
 - FIR filters are typically easier to reason about
@@ -74,26 +74,26 @@ That is a good design trade-off for FPGA work:
 After tone removal, the descrambling process required multiplication by a **7 kHz sine wave**. The group presentation explains this correctly in terms of time- and frequency-domain behaviour:
 - in the time domain, the signal is amplitude-modulated by the carrier
 - in the frequency domain, this creates shifted components / sidebands
-- and the low-pass filter then selects the desired portion. :contentReference[oaicite:10]{index=10}
+- and the low-pass filter then selects the desired portion. :
 
 The uploaded Verilog module `SineWaveGenerator` also shows how a **12-bit sine wave** was generated in hardware using:
 - a **phase accumulator**
-- and a **lookup table** with 1024 entries. :contentReference[oaicite:11]{index=11}
+- and a **lookup table** with 1024 entries. :
 
 This is a very good portfolio point because it shows that the design was not only conceptual — the carrier-generation block itself was implemented in HDL form.
 
 ## DAC and Mixed-Signal Output
-The Scenario X notes explain that after digital processing, the signal must be converted back to analogue form, and recommend an **R-2R ladder DAC**. They also discuss two DAC topologies with an op-amp, noting that one is safer because it avoids feeding a potentially harmful op-amp output back into FPGA pins. :contentReference[oaicite:12]{index=12}
+The Scenario X notes explain that after digital processing, the signal must be converted back to analogue form, and recommend an **R-2R ladder DAC**. They also discuss two DAC topologies with an op-amp, noting that one is safer because it avoids feeding a potentially harmful op-amp output back into FPGA pins. :
 
-The group presentation confirms that the design used an **R-2R ladder DAC** and emphasises the importance of the safer buffered configuration. That is another strong practical engineering detail: it shows awareness of protecting the FPGA as well as simply obtaining an output signal. :contentReference[oaicite:13]{index=13}
+The group presentation confirms that the design used an **R-2R ladder DAC** and emphasises the importance of the safer buffered configuration. That is another strong practical engineering detail: it shows awareness of protecting the FPGA as well as simply obtaining an output signal. :
 
 ## Analogue Low-Pass Filter
 After modulation and DAC conversion, an external **low-pass filter** was required to:
 - remove the unwanted upper sideband
 - keep the lower-frequency descrambled output
-- and also serve as an **anti-aliasing / smoothing stage** after the DAC. :contentReference[oaicite:14]{index=14}
+- and also serve as an **anti-aliasing / smoothing stage** after the DAC. :
 
-The group presentation states that the low-pass filter was designed with a cutoff of approximately **5 kHz**, using an online active-filter design tool, and notes the practical trade-off that improving attenuation by increasing slope would require more cascaded stages and more breadboard space. :contentReference[oaicite:15]{index=15}
+The group presentation states that the low-pass filter was designed with a cutoff of approximately **5 kHz**, using an online active-filter design tool, and notes the practical trade-off that improving attenuation by increasing slope would require more cascaded stages and more breadboard space. :
 
 That is a very good design reflection because it shows awareness of implementation constraints, not just ideal filter theory.
 
@@ -101,7 +101,7 @@ That is a very good design reflection because it shows awareness of implementati
 The briefing explains that the DE0 Nano board is digital-only, so the system needed:
 - an **ADC interface** for capturing analogue audio
 - internal digital processing in Verilog / FPGA logic
-- and a **DAC** to return to analogue output. It also mentions example FPGA projects for DAC ramp generation and ADC digitisation, including SPI-based ADC communication. :contentReference[oaicite:16]{index=16}
+- and a **DAC** to return to analogue output. It also mentions example FPGA projects for DAC ramp generation and ADC digitisation, including SPI-based ADC communication. :
 
 Your project therefore sits at the boundary of:
 - FPGA design
