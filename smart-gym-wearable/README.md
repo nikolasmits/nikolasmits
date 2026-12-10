@@ -9,7 +9,7 @@ This project involved the end-to-end hardware design of a **Smart Gym Wearable**
 - **external flash memory** for extended data storage
 - and a **battery-powered power management system** suitable for wearable use. 
 
-The project covered the full hardware workflow from specification and component selection through schematic design, PCB layout, BOM preparation, and design-rule verification. :contentReference[oaicite:3]{index=3} :contentReference[oaicite:4]{index=4}
+The project covered the full hardware workflow from specification and component selection through schematic design, PCB layout, BOM preparation, and design-rule verification. contentReference[oaicite:3]{index=3} :contentReference[oaicite:4]{index=4}
 
 ## Project Context
 This project was completed for **ELEC0152: Advanced Embedded Design for IoT Systems – Circuit Design and Implementation**. The coursework required an academic-style hardware design report documenting the complete process of designing and implementing an electronic system, including:
@@ -19,21 +19,21 @@ This project was completed for **ELEC0152: Advanced Embedded Design for IoT Syst
 - system block diagram
 - full schematic
 - PCB design
-- and bill of materials analysis. :contentReference[oaicite:5]{index=5}
+- and bill of materials analysis. :
 
 The workshop guidance also required:
 - at least one sensor using **SPI, I2C, or UART**
 - at least one actuator
 - at least two protocols among **SPI, I2C, UART**
 - **USB power and data**
-- and **wireless communication**. :contentReference[oaicite:6]{index=6}
+- and **wireless communication**. :
 
 This wearable satisfies those requirements through:
 - sensor interfacing over **I2C**
 - external memory over **QSPI/SPI**
 - USB connectivity
 - BLE wireless communication
-- and LED-based user feedback. :contentReference[oaicite:7]{index=7}
+- and LED-based user feedback. :
 
 ## My Contribution
 This project appears to be an individual hardware design project, and the uploaded report is written in first person around your own design decisions. The work demonstrates my ability to take a product idea from system requirements to a manufacturable PCB implementation.
@@ -45,10 +45,10 @@ My contribution included:
 - creating the PCB layout in KiCad
 - setting design rules and checking manufacturability
 - compiling the BOM and supplier-linked part list
-- and documenting the design trade-offs in a formal hardware report. :contentReference[oaicite:8]{index=8}
+- and documenting the design trade-offs in a formal hardware report. :
 
 ## Product Motivation
-The report frames the wearable around a real user problem: while commercial devices such as fitness trackers and smartwatches provide high-level metrics, they often provide limited feedback on **exercise execution quality**, **repetition consistency**, or **training efficiency**. The device was therefore designed to support structured resistance training by monitoring movement and physiological state while transmitting raw data to a smartphone for higher-level analysis. :contentReference[oaicite:9]{index=9}
+The report frames the wearable around a real user problem: while commercial devices such as fitness trackers and smartwatches provide high-level metrics, they often provide limited feedback on **exercise execution quality**, **repetition consistency**, or **training efficiency**. The device was therefore designed to support structured resistance training by monitoring movement and physiological state while transmitting raw data to a smartphone for higher-level analysis. :
 
 This gives the project a strong product-engineering angle rather than being only a component-integration exercise.
 
@@ -58,7 +58,7 @@ The wearable is built around the **STM32WB55CEU6**, which was selected as the ce
 - low-power operation
 - and integrated **Bluetooth Low Energy** support,
 
-making it well suited for a compact wearable design. :contentReference[oaicite:10]{index=10}
+making it well suited for a compact wearable design. :
 
 The main subsystems shown across the report and schematics are:
 - motion sensing
@@ -67,14 +67,14 @@ The main subsystems shown across the report and schematics are:
 - external flash memory
 - battery charging and regulation
 - USB connection
-- and user input/output. :contentReference[oaicite:11]{index=11}
+- and user input/output. :
 
 ## Motion Sensing: ADXL343 Accelerometer
 The design uses the **ADXL343**, a 3-axis digital MEMS accelerometer. According to its datasheet, it supports:
 - selectable ranges up to **±16 g**
 - digital output over **SPI or I2C**
 - motion-related features such as activity, inactivity, tap, double-tap, and free-fall detection
-- and low-power operation down to **23 µA**. :contentReference[oaicite:12]{index=12}
+- and low-power operation down to **23 µA**. :
 
 This makes it a good fit for workout tracking, where the device needs to capture both static orientation and dynamic motion while remaining power-efficient.
 
@@ -84,7 +84,7 @@ Your accelerometer schematic shows:
 - interrupt lines
 - and pull-up resistors for the I2C bus,
 
-which indicates correct attention to practical digital sensor integration rather than just symbolic connection. The uploaded noise-vs-output-data-rate figure also shows awareness of the trade-off between bandwidth and noise in motion sensing, which is particularly relevant in movement analysis for exercise tracking. :contentReference[oaicite:13]{index=13}
+which indicates correct attention to practical digital sensor integration rather than just symbolic connection. The uploaded noise-vs-output-data-rate figure also shows awareness of the trade-off between bandwidth and noise in motion sensing, which is particularly relevant in movement analysis for exercise tracking. :
 
 ## Biometric Sensing: MAX30102 Pulse Oximeter and Heart-Rate Sensor
 The wearable uses the **MAX30102** for optical heart-rate and blood-oxygen sensing. The datasheet describes it as an integrated pulse oximeter and heart-rate monitor module designed specifically for **wearable devices**, with:
@@ -92,7 +92,7 @@ The wearable uses the **MAX30102** for optical heart-rate and blood-oxygen sensi
 - photodetectors
 - ambient-light rejection
 - FIFO support
-- and low-power operation. It operates with a **1.8 V logic supply** and a separate **3.3 V LED supply**. :contentReference[oaicite:14]{index=14}
+- and low-power operation. It operates with a **1.8 V logic supply** and a separate **3.3 V LED supply**. :
 
 That voltage requirement directly explains one of the more interesting design decisions in your schematic: the use of a **voltage-level translator** between the MCU side and the sensor side.
 
@@ -105,7 +105,7 @@ Your schematic reflects this correctly by placing the translator between the sen
 - and safe integration of mixed-voltage peripherals in a wearable system. 
 
 ## Memory Expansion: External Flash
-The design also includes **external QSPI flash memory** (`W25Q128JVS`) connected through dedicated flash control and IO lines. This is a strong systems decision because it extends local storage for raw sensor data beyond what would be practical using only internal MCU memory. The report explicitly mentions this as part of the design rationale for capturing workout data before or alongside wireless transfer. :contentReference[oaicite:17]{index=17}
+The design also includes **external QSPI flash memory** (`W25Q128JVS`) connected through dedicated flash control and IO lines. This is a strong systems decision because it extends local storage for raw sensor data beyond what would be practical using only internal MCU memory. The report explicitly mentions this as part of the design rationale for capturing workout data before or alongside wireless transfer. :
 
 Including both BLE transmission and local memory support makes the system much more realistic as a wearable platform.
 
@@ -119,7 +119,7 @@ The MCP73832 datasheet and your schematic indicate a simple Li-ion charging solu
 - low dropout
 - low quiescent current
 - and strong PSRR,
-which is highly suitable for battery-powered portable electronics. :contentReference[oaicite:18]{index=18}
+which is highly suitable for battery-powered portable electronics. :
 
 This is particularly important in a mixed-signal wearable, where clean regulation benefits both the MCU and noise-sensitive sensors.
 
@@ -128,7 +128,7 @@ The design includes:
 - a **pushbutton** for starting and ending workouts
 - and LED indicators for workout state / user feedback. 
 
-This satisfies the actuator requirement from the workshop guidance and also improves usability by giving the user a simple physical interaction point rather than requiring all control through software alone. :contentReference[oaicite:19]{index=19}
+This satisfies the actuator requirement from the workshop guidance and also improves usability by giving the user a simple physical interaction point rather than requiring all control through software alone. :
 
 ## PCB Design
 The PCB work is one of the strongest parts of this project. The uploaded board views show:
@@ -143,9 +143,9 @@ The report also states that the PCB design process considered:
 - component placement constraints
 - grounding
 - routing strategy
-- and manufacturability. :contentReference[oaicite:20]{index=20}
+- and manufacturability. :
 
-The antenna datasheet you uploaded also suggests explicit attention to PCB antenna footprint and layout recommendations, which is an important sign of real embedded-RF design awareness rather than treating BLE as just a software feature. :contentReference[oaicite:21]{index=21}
+The antenna datasheet you uploaded also suggests explicit attention to PCB antenna footprint and layout recommendations, which is an important sign of real embedded-RF design awareness rather than treating BLE as just a software feature. :
 
 ## BOM and Component Selection
 The BOM screenshots and component list show that the project did not stop at schematic completion. It includes:
