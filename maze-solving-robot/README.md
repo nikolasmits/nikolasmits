@@ -10,7 +10,7 @@ The project combined:
 - **Arduino programming**
 - and **physical robot implementation**
 
-to develop a robot capable of solving a maze under uncertain conditions. :contentReference[oaicite:12]{index=12} :contentReference[oaicite:13]{index=13}
+to develop a robot capable of solving a maze under uncertain conditions.
 
 ## Project Context
 This was a university robotics and electronics project completed as part of **Scenario B – Maze Solving Robot**. The project was structured in two stages:
@@ -18,7 +18,7 @@ This was a university robotics and electronics project completed as part of **Sc
 - **Part 1 (12%)** focused on designing the sensing circuits, actuation circuits, and navigation pseudocode for the robot.
 - **Part 2 (8%)** focused on **building the circuits and programming the actual robot** to solve the maze.
 
-This means the project was not only a conceptual design exercise, but also an implementation-based robotics task involving physical circuit construction, Arduino programming, and robot demonstration. The preparation brief also required students to familiarise themselves with Arduino and optional TinkerCAD-based circuit simulation before implementation. :contentReference[oaicite:14]{index=14} :contentReference[oaicite:15]{index=15}
+This means the project was not only a conceptual design exercise, but also an implementation-based robotics task involving physical circuit construction, Arduino programming, and robot demonstration. The preparation brief also required students to familiarise themselves with Arduino and optional TinkerCAD-based circuit simulation before implementation.
 
 ## My Contribution
 My contribution focused on the robot’s **control logic, actuation design, and Arduino implementation**. I worked on the maze navigation pseudocode, contributed to the motor actuation design, and helped develop the control strategy that linked sensor inputs to forward and lateral robot movement.
@@ -28,7 +28,7 @@ This included designing how the robot should respond to:
 - front obstacle detection,
 - and unknown maze geometry requiring reactive decision-making rather than a pre-programmed path.
 
-I also contributed to the Arduino implementation stage, where the sensing and actuation concepts were translated into embedded robot behaviour for the physical maze-solving task. :contentReference[oaicite:16]{index=16} :contentReference[oaicite:17]{index=17} :contentReference[oaicite:18]{index=18}
+I also contributed to the Arduino implementation stage, where the sensing and actuation concepts were translated into embedded robot behaviour for the physical maze-solving task.
 
 ## Problem Definition
 The robot had dimensions of approximately **20 cm × 20 cm** and used **four omni-directional wheels**. According to the brief, it needed only three motion types to solve the maze:
@@ -36,14 +36,14 @@ The robot had dimensions of approximately **20 cm × 20 cm** and used **four omn
 - **left**
 - **right**
 
-No rotation was required, and no diagonal motion was needed. The brief also notes that backward motion was not necessary, although it could be useful if the robot needed to recover distance from a front wall because of mechanical inaccuracies. :contentReference[oaicite:19]{index=19}
+No rotation was required, and no diagonal motion was needed. The brief also notes that backward motion was not necessary, although it could be useful if the robot needed to recover distance from a front wall because of mechanical inaccuracies.
 
 The challenge was therefore not full mapping, but a constrained navigation problem in which the robot had to:
 1. detect side contact,
 2. detect dangerous front obstacles,
 3. decide when to shift left or right,
 4. move forward safely when a clear path existed,
-5. and continue this process until exiting the maze. :contentReference[oaicite:20]{index=20}
+5. and continue this process until exiting the maze.
 
 ## Sensing Strategy
 
@@ -52,25 +52,25 @@ The brief required the design of circuits using **normally open pushbuttons** mo
 - **LOW** if not touched
 - **HIGH** if touched
 
-and making the result readable by the Arduino as a digital input. :contentReference[oaicite:21]{index=21}
+and making the result readable by the Arduino as a digital input.
 
 This is a simple but robust engineering choice because the side walls were explicitly described as rigid and safe to touch.
 
 ### Front-wall sensing
-For the front wall, the brief required a **non-contact proximity sensor** based on an **infrared LED and photodiode**. The photodiode had to be reverse-biased correctly and conditioned to produce a voltage linearly related to optical power, because the front walls were unstable and must not be hit. The brief also made clear that the sensor needed to cope with front-wall irregularities rather than assuming a perfectly flat surface. :contentReference[oaicite:22]{index=22}
+For the front wall, the brief required a **non-contact proximity sensor** based on an **infrared LED and photodiode**. The photodiode had to be reverse-biased correctly and conditioned to produce a voltage linearly related to optical power, because the front walls were unstable and must not be hit. The brief also made clear that the sensor needed to cope with front-wall irregularities rather than assuming a perfectly flat surface.
 
-In the pseudocode, this front signal appears as **PVF** (photovoltage front), and the navigation logic compares it to a threshold value **Vmin** to determine whether a front obstacle is present. :contentReference[oaicite:23]{index=23}
+In the pseudocode, this front signal appears as **PVF** (photovoltage front), and the navigation logic compares it to a threshold value **Vmin** to determine whether a front obstacle is present.
 
 ## Actuation and Motor Driver Design
 
 ### Forward motion
-The brief states that **Motor 1 and Motor 2** were used for forward motion and that each motor required **0.12 A** to turn on, which exceeds the maximum current an Arduino digital pin can supply. This required transistor-based driver circuitry so the Arduino could control the motors safely using a battery-powered current path. :contentReference[oaicite:24]{index=24}
+The brief states that **Motor 1 and Motor 2** were used for forward motion and that each motor required **0.12 A** to turn on, which exceeds the maximum current an Arduino digital pin can supply. This required transistor-based driver circuitry so the Arduino could control the motors safely using a battery-powered current path.
 
 ### Left / right motion
 For lateral movement, the robot used two additional motors and required **bidirectional control**. My actuation write-up describes this as an **H-bridge bidirectional DC motor control** using BJTs, where selected transistor pairs drive current through the motor in opposite directions to move the robot left or right. The write-up also explains the role of:
 - **NPN BJTs** as switches/current amplifiers,
 - **diodes** for protection against back-EMF,
-- and **resistors** for current limiting and speed moderation. :contentReference[oaicite:25]{index=25}
+- and **resistors** for current limiting and speed moderation.
 
 ## Navigation Logic
 The pseudocode defines:
@@ -78,13 +78,13 @@ The pseudocode defines:
 - `PBR` = right-side pushbutton
 - `PVF` = front photovoltage
 - `M1`, `M2` = forward-drive motors
-- `M3`, `M4` = lateral-drive motors. :contentReference[oaicite:26]{index=26}
+- `M3`, `M4` = lateral-drive motors.
 
 The control idea was:
 - if a front wall is detected and neither side button is pressed, move sideways to search for a passage
 - if the robot detects a front wall and contact on one side, move away from that blocked side
 - if no front obstacle is detected, move forward
-- count the number of front-wall sections passed, and terminate once the robot has passed **7 front walls**, which the brief permitted as an assumption for pseudocode design. :contentReference[oaicite:27]{index=27} :contentReference[oaicite:28]{index=28}
+- count the number of front-wall sections passed, and terminate once the robot has passed **7 front walls**, which the brief permitted as an assumption for pseudocode design.
 
 This is a reactive robotics strategy: the robot does not need a stored route, but instead makes movement decisions based on real-time sensor inputs.
 
@@ -93,9 +93,9 @@ The uploaded Arduino file shows an implementation of the sensor-based maze-solvi
 - digital inputs for the left and right pushbuttons,
 - an analog input for the front photodiode signal,
 - motor control pins for forward and lateral movement,
-- and a counter variable for tracking progress through the maze. :contentReference[oaicite:29]{index=29}
+- and a counter variable for tracking progress through the maze.
 
-This aligns with the project structure described in Brief 0, where Part 2 required students to **build the circuits and programme the actual robot** to solve the maze. The same brief also provided preparation material on Arduino programming, digital input/output, analog input, and simulation practice, which formed part of the implementation pathway for the project. :contentReference[oaicite:30]{index=30}
+This aligns with the project structure described in Brief 0, where Part 2 required students to **build the circuits and programme the actual robot** to solve the maze. The same brief also provided preparation material on Arduino programming, digital input/output, analog input, and simulation practice, which formed part of the implementation pathway for the project.
 
 The code reflects the intended control structure:
 - read sensor states,
@@ -104,7 +104,7 @@ The code reflects the intended control structure:
 - increment a wall counter,
 - and stop once the maze exit condition is reached.
 
-Although the uploaded file appears to be a development-stage implementation rather than a fully polished final software package, it still demonstrates the essential embedded control logic used to connect the robot’s sensing and actuation subsystems into an autonomous navigation task. :contentReference[oaicite:31]{index=31}
+Although the uploaded file appears to be a development-stage implementation rather than a fully polished final software package, it still demonstrates the essential embedded control logic used to connect the robot’s sensing and actuation subsystems into an autonomous navigation task.
 
 ## Engineering Skills Demonstrated
 This project demonstrates skills in:
