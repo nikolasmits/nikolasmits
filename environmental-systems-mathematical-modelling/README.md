@@ -39,7 +39,7 @@ The system was modelled as an interconnected lake network consisting of:
 3. Erie
 4. Ontario
 
-with connecting flows between upstream and downstream lakes, plus diversions such as the Ogoki & Long Lac Diversions, Chicago Diversion, and Welland Canal. The Great Lakes network diagram in the report shows the directional flow structure used to build the model equations. :contentReference[oaicite:8]{index=8}
+with connecting flows between upstream and downstream lakes, plus diversions such as the Ogoki & Long Lac Diversions, Chicago Diversion, and Welland Canal. The Great Lakes network diagram in the report shows the directional flow structure used to build the model equations.
 
 ## Mathematical Model
 
@@ -53,12 +53,12 @@ The first stage of the modelling was to express the **change in lake volume** as
 and outflows as:
 - evaporation \(E_i\)
 - downstream connecting flow
-- outflow diversions. :contentReference[oaicite:9]{index=9}
+- outflow diversions.
 
 This gives a set of coupled differential equations for the lake volumes:
 - one for **Superior**
 - one general form for **Michigan-Huron** and **Erie**
-- and one for **Ontario**. :contentReference[oaicite:10]{index=10}
+- and one for **Ontario**.
 
 ### Pollutant mass balance
 The second stage extended the model from water volume to **pollutant mass**. The reports define the change in pollutant mass as:
@@ -74,14 +74,14 @@ The uploaded MATLAB code shows how the system was implemented computationally:
 - lake surface areas and initial volumes were defined
 - flow terms were converted into consistent units
 - cumulative water volumes were computed over time
-- and pollutant mass was propagated forward using a **for-loop Euler update scheme**. :contentReference[oaicite:12]{index=12}
+- and pollutant mass was propagated forward using a **for-loop Euler update scheme**.
 
 The code explicitly shows:
 - lake surface areas \(A_1\) to \(A_4\)
 - initial volumes \(V_{01}\) to \(V_{04}\)
 - monthly runoff, precipitation, evaporation, flows, and diversions
 - and concentration calculation through  
-  \(\rho_i(t) = m_i(t) / V_i(t)\). :contentReference[oaicite:13]{index=13}
+  \(\rho_i(t) = m_i(t) / V_i(t)\).
 
 This is a strong portfolio point because it demonstrates translation from environmental mathematics into executable simulation code.
 
@@ -97,7 +97,7 @@ That makes the project a good example of using numerical methods to solve a real
 One of the strongest technical sections of the final report is the **dimensional analysis**. It explains that:
 - connecting flows and diversions were recorded in **m³/s**
 - runoff was given in **mm over lake area per month**
-- and therefore the flow terms had to be converted to compatible units before the mass-balance equations could be solved consistently. :contentReference[oaicite:15]{index=15}
+- and therefore the flow terms had to be converted to compatible units before the mass-balance equations could be solved consistently.
 
 This is a very good engineering and modelling point, because it shows attention to physical consistency rather than only coding formulas directly.
 
@@ -111,19 +111,19 @@ The results described in the final report show that:
 - **Lake Superior** experiences a gradual decrease in pollutant concentration over time
 - **Michigan-Huron** increases at a decreasing rate
 - **Erie** shows more fluctuation
-- **Ontario** rises more slowly and remains the least contaminated of the downstream lakes over the recorded time horizon. :contentReference[oaicite:17]{index=17}
+- **Ontario** rises more slowly and remains the least contaminated of the downstream lakes over the recorded time horizon.
 
 For the **75,000-ton** case, the report states approximate values of:
 - Superior decreasing from **6.252 μg/dm³** in 1950 to **4.141 μg/dm³** in 2019
 - Michigan-Huron rising to **1.371 μg/dm³**
 - Erie rising with fluctuations to around **1.336 μg/dm³**
-- Ontario reaching around **0.981 μg/dm³** by 2019. :contentReference[oaicite:18]{index=18}
+- Ontario reaching around **0.981 μg/dm³** by 2019.
 
 For the **50,000-ton** case, the report similarly gives:
 - Superior decreasing from **4.168 μg/dm³** to **2.761 μg/dm³**
 - Michigan-Huron rising to **0.931 μg/dm³**
 - Erie reaching about **1.335 μg/dm³**
-- Ontario reaching about **0.654 μg/dm³**. :contentReference[oaicite:19]{index=19}
+- Ontario reaching about **0.654 μg/dm³**.
 
 These scenario studies are a strong part of the project because they demonstrate how the same model can be used not only for historical reconstruction but also for hypothetical environmental-risk analysis.
 
