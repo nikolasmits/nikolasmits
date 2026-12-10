@@ -12,12 +12,12 @@ The project combined:
 The overall goal was to support **limb-sparing surgery** by enabling more precise removal of diseased tissue and better matching of irregular, patient-specific implants. 
 
 ## Project Context
-This was completed for **ELEC0145 – Robotics in Medicine and Industry**, as **Assignment 1: Automated Bone Resection**. The brief framed the problem around the fact that bone tumours must be removed **en-bloc**, because fragmenting the tumour risks spreading malignant cells into surrounding tissue. It also highlighted the clinical limitation of traditional approaches such as amputation or large straight cuts, both of which remove excessive healthy bone. :contentReference[oaicite:3]{index=3}
+This was completed for **ELEC0145 – Robotics in Medicine and Industry**, as **Assignment 1: Automated Bone Resection**. The brief framed the problem around the fact that bone tumours must be removed **en-bloc**, because fragmenting the tumour risks spreading malignant cells into surrounding tissue. It also highlighted the clinical limitation of traditional approaches such as amputation or large straight cuts, both of which remove excessive healthy bone.
 
 The assignment required three major tasks:
 1. a **literature survey** on bone cutting tools and technologies
 2. a **conformal bone-cutting tool design**
-3. a **surgical-planning method** for parameterising cuts from tumour geometry extracted from 3D imaging data. :contentReference[oaicite:4]{index=4}
+3. a **surgical-planning method** for parameterising cuts from tumour geometry extracted from 3D imaging data.
 
 ## My Contribution
 This was a team project, and the uploaded report shows a substantial systems-level contribution across both tool design and planning. The project demonstrates work in:
@@ -26,10 +26,10 @@ This was a team project, and the uploaded report shows a substantial systems-lev
 - reasoning about **cooling, sensing, and safety**
 - and developing the **mathematical parameterisation** of cutting paths from tumour geometry.
 
-The strongest technical parts of the work are the tool concept itself and the planning workflow based on tumour centroid, principal axes, layer-by-layer circular milling, and safe offsets. :contentReference[oaicite:5]{index=5}
+The strongest technical parts of the work are the tool concept itself and the planning workflow based on tumour centroid, principal axes, layer-by-layer circular milling, and safe offsets.
 
 ## Clinical Motivation
-The central clinical motivation was to enable **conformal removal** of a bone tumour rather than excising a large rectangular block of healthy tissue around it. The brief explicitly states that modern additive manufacturing now makes irregular patient-specific implants possible, which means that surgical cutting no longer needs to be limited to simple geometries. :contentReference[oaicite:6]{index=6}
+The central clinical motivation was to enable **conformal removal** of a bone tumour rather than excising a large rectangular block of healthy tissue around it. The brief explicitly states that modern additive manufacturing now makes irregular patient-specific implants possible, which means that surgical cutting no longer needs to be limited to simple geometries.
 
 That makes this project highly relevant to modern orthopaedic oncology and robotic surgery: the cutting tool and motion-planning method must be designed together so that the removed cavity can be matched with a conformal implant.
 
@@ -42,7 +42,7 @@ The report analyses:
 - **drills**
 - **burrs**
 - **milling tools**
-- and **wire saws**. :contentReference[oaicite:7]{index=7}
+- and **wire saws**.
 
 The review discusses advantages such as:
 - ease of use
@@ -54,12 +54,12 @@ but also identifies important drawbacks:
 - **bone debris**
 - **microfractures**
 - high cutting forces
-- and significant bone loss due to tool diameter. :contentReference[oaicite:8]{index=8}
+- and significant bone loss due to tool diameter.
 
 ### Advanced technologies reviewed
 The report also reviews more advanced options, including:
 - **laser-based cutting**
-- and **ultrasonic / piezoelectric cutting**. :contentReference[oaicite:9]{index=9}
+- and **ultrasonic / piezoelectric cutting**.
 
 These are presented as more precise and less mechanically traumatic alternatives, especially for delicate or conformal procedures, although they also have trade-offs such as cost and integration complexity.
 
@@ -71,12 +71,12 @@ A particularly useful part of the report is the comparison table of bone cutting
 - cutting mechanism
 - cooling requirement
 - precision
-- and debris generation. This helps justify the final hybrid-tool choice rather than presenting it as arbitrary. :contentReference[oaicite:10]{index=10}
+- and debris generation. This helps justify the final hybrid-tool choice rather than presenting it as arbitrary.
 
 ## Proposed Tool: Active Hybrid Ultrasonic-Laser Dual-Axis Milling System
 The main engineering contribution of the project is the proposed **Active Hybrid Ultrasonic-Laser Dual-Axis Milling System**. The report explains that this combines:
 - **laser pre-cutting** to define tumour boundaries precisely
-- with **ultrasonic-assisted milling** to remove bone while reducing impact on surrounding tissue. :contentReference[oaicite:11]{index=11}
+- with **ultrasonic-assisted milling** to remove bone while reducing impact on surrounding tissue.
 
 This is a strong concept because it uses the complementary strengths of both technologies:
 - laser for accurate boundary definition
@@ -85,7 +85,7 @@ This is a strong concept because it uses the complementary strengths of both tec
 ## Dual-Axis Articulating Burr
 A key feature of the tool is the **dual-axis articulating burr**, introduced to avoid repeated repositioning during surgery. The report identifies two motions:
 1. **Primary axis** for depth control
-2. **Secondary axis** for angular / side-to-side control. :contentReference[oaicite:12]{index=12}
+2. **Secondary axis** for angular / side-to-side control.
 
 This enables the cutter to perform:
 - vertical depth cuts
@@ -95,10 +95,10 @@ This enables the cutter to perform:
 without relying entirely on repositioning of the main robot arm. That is an excellent design point, because it improves:
 - surgical precision
 - efficiency
-- and access to irregular tumour geometries. :contentReference[oaicite:13]{index=13}
+- and access to irregular tumour geometries.
 
 ## Extender for Deep-Seated Tumours
-The report also adds an **extender** to increase the effective reach of the tool for deeper tumour locations. This is important because the tool body itself could otherwise obstruct access in confined anatomical spaces. The extender allows the cutting head to reach deeper regions while preserving stability and compatibility with the dual-axis mechanism. :contentReference[oaicite:14]{index=14}
+The report also adds an **extender** to increase the effective reach of the tool for deeper tumour locations. This is important because the tool body itself could otherwise obstruct access in confined anatomical spaces. The extender allows the cutting head to reach deeper regions while preserving stability and compatibility with the dual-axis mechanism.
 
 That is a strong practical detail, because it shows the design considered not just kinematics, but also access constraints in real anatomy.
 
@@ -109,16 +109,16 @@ The end-effector uses a **ball-end milling cutter** and the report gives a stron
 The cutter material proposed is **M2 High Speed Steel**, selected because of:
 - high thermal conductivity relative to bone
 - high specific strength and hardness
-- and durability under high-speed cutting. :contentReference[oaicite:15]{index=15}
+- and durability under high-speed cutting.
 
 The report explicitly compares the thermal properties of bone and M2 steel, arguing that the cutter can dissipate heat more effectively and therefore reduce local overheating and the risk of thermal necrosis. :contentReference[oaicite:16]{index=16}
 
 ### Cutter geometry
 The report proposes:
 - a **cylindrical cutter with helical grooves**
-- and an **8-flute corn-edge / corn-cob tooth design**. :contentReference[oaicite:17]{index=17}
+- and an **8-flute corn-edge / corn-cob tooth design**.
 
-The helical grooves help remove debris efficiently, reducing clogging and friction, while the corn-edge design is justified on the basis that it reduces cutting forces significantly compared with straight-edge mills. The report states that multi-tooth corn-edge milling can reduce cutting forces by roughly **45.60–65.96%** compared with straight-edge mills. :contentReference[oaicite:18]{index=18}
+The helical grooves help remove debris efficiently, reducing clogging and friction, while the corn-edge design is justified on the basis that it reduces cutting forces significantly compared with straight-edge mills. The report states that multi-tooth corn-edge milling can reduce cutting forces by roughly **45.60–65.96%** compared with straight-edge mills.
 
 This is one of the strongest parts of the project because it shows detailed mechanical reasoning rather than treating the cutter as a generic spinning tool.
 
@@ -126,12 +126,12 @@ This is one of the strongest parts of the project because it shows detailed mech
 The report describes the complete cutting system as:
 - **2 DOF** from the active tool head
 - plus a **6 DOF robotic arm**
-- giving a total of **8 DOF**. :contentReference[oaicite:19]{index=19}
+- giving a total of **8 DOF**.
 
 It also explains that:
 - **inverse kinematics** can be used to determine the tool-head target angle
 - **PID control** is used for angular precision
-- and a **strain gauge** provides real-time cutting-force feedback. :contentReference[oaicite:20]{index=20}
+- and a **strain gauge** provides real-time cutting-force feedback.
 
 That makes the project highly relevant to robotics, because it includes both end-effector mechanics and closed-loop control considerations.
 
@@ -140,34 +140,34 @@ The report proposes a complete workflow consisting of:
 - **Preoperative stage**
 - **Planning stage**
 - **Intraoperative stage**
-- **Postoperative stage**. :contentReference[oaicite:21]{index=21}
+- **Postoperative stage**.
 
 This is a major strength, because it shows the project was not limited to the tool alone. It also considered:
 - imaging (CT / MRI)
 - tumour analysis
 - trajectory planning
 - intraoperative feedback
-- and postoperative verification. :contentReference[oaicite:22]{index=22}
+- and postoperative verification.
 
 That systems-level thinking makes the project much stronger as a medical-robotics portfolio piece.
 
 ## Safety Features
-The report pays strong attention to safety, especially **thermal necrosis**, which it notes can occur when bone is exposed to temperatures above **47°C for 1 minute**. :contentReference[oaicite:23]{index=23}
+The report pays strong attention to safety, especially **thermal necrosis**, which it notes can occur when bone is exposed to temperatures above **47°C for 1 minute**.
 
 ### Cooling
 To address this, the design includes:
 - an **internal saline cooling system**
 - coolant release near the mill tip
-- and a **TiO₂-coated internal channel** to improve coolant spreading and heat transfer. :contentReference[oaicite:24]{index=24}
+- and a **TiO₂-coated internal channel** to improve coolant spreading and heat transfer.
 
 ### Temperature feedback
 The report also proposes:
 - a **high-precision infrared sensor** near the cutter tip
 - real-time temperature monitoring
-- and a feedback controller that reduces rotational speed and increases coolant flow if the temperature approaches unsafe levels. :contentReference[oaicite:25]{index=25}
+- and a feedback controller that reduces rotational speed and increases coolant flow if the temperature approaches unsafe levels.
 
 ### Tissue-boundary sensing
-In addition, an **ultrasonic sensor** is proposed to detect tissue-density changes and distinguish tumour from healthy bone, helping the system identify critical boundaries and stop automatically when necessary. The report further discusses the potential use of **quantitative ultrasound (QUS)** and **machine learning** for more detailed tissue classification. :contentReference[oaicite:26]{index=26}
+In addition, an **ultrasonic sensor** is proposed to detect tissue-density changes and distinguish tumour from healthy bone, helping the system identify critical boundaries and stop automatically when necessary. The report further discusses the potential use of **quantitative ultrasound (QUS)** and **machine learning** for more detailed tissue classification.
 
 This is excellent portfolio material because it shows awareness that surgical automation must prioritise safety and tissue preservation, not just geometric accuracy.
 
@@ -185,12 +185,12 @@ The report explains how the tool path can be parameterised from 3D tumour data u
 The report uses **Principal Component Analysis (PCA)** to determine the tumour’s principal axes. The covariance matrix of the tumour points is computed, and the eigenvectors are used to determine:
 - the **major axis**
 - the second axis
-- and the minor axis. :contentReference[oaicite:28]{index=28}
+- and the minor axis.
 
 This allows the tool to be aligned with the tumour geometry rather than using a fixed global orientation.
 
 ### Centroid and radius calculation
-The tumour centroid is computed as the mean of all tumour points, and then, for each cutting layer, the maximum radial distance from the centroid to the tumour boundary is used to define the local cutting radius. A **safe offset** is then added so that the cutter remains outside the tumour margin. :contentReference[oaicite:29]{index=29}
+The tumour centroid is computed as the mean of all tumour points, and then, for each cutting layer, the maximum radial distance from the centroid to the tumour boundary is used to define the local cutting radius. A **safe offset** is then added so that the cutter remains outside the tumour margin.
 
 ### Entry point and final cut depth
 The planning workflow also defines:
@@ -203,7 +203,7 @@ The report argues that **circular milling layer by layer** is preferable to rect
 - reduces cutting forces
 - reduces heat build-up
 - conforms better to irregular tumours
-- and is easier to automate without problematic sharp corners. :contentReference[oaicite:31]{index=31}
+- and is easier to automate without problematic sharp corners.
 
 This is a strong planning concept, because it directly links tool mechanics to tumour geometry and automation feasibility.
 
@@ -212,7 +212,7 @@ Another strong element is that the report does not present the tool as one-size-
 - layered exposure followed by contour and helical cutting
 - cylindrical rough cutting followed by helical refinement
 - slower cutting near thin bone sections
-- and tumour-specific entry strategies. :contentReference[oaicite:32]{index=32}
+- and tumour-specific entry strategies.
 
 That is exactly the kind of detail that makes the project feel more realistic and application-driven.
 
