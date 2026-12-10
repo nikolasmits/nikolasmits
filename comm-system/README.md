@@ -8,18 +8,18 @@ The work was based on three signalling schemes:
 - **binary polar**
 - **quaternary**
 
-and explored how their different alphabets influence symbol mapping, constellation spacing, and error performance. :contentReference[oaicite:2]{index=2}
+and explored how their different alphabets influence symbol mapping, constellation spacing, and error performance.
 
 ## Project Context
 This was completed for **ELEC0020 – Photonics and Communication Systems**, in the **Communication Systems Laboratory**. The lab learning objectives were to:
 - implement key functions in a **digital transmitter**, especially the **mapper**
 - implement key functions in a **digital receiver**, especially the **demodulator**
-- and simulate the behaviour of different signalling schemes in a noisy communication channel. :contentReference[oaicite:3]{index=3}
+- and simulate the behaviour of different signalling schemes in a noisy communication channel.
 
 The communication system model described in the lab brief consisted of three main blocks:
 1. a **digital transmitter** with mapper and modulator
 2. an **AWGN channel**
-3. a **digital receiver** with demodulator and demapper. :contentReference[oaicite:4]{index=4}
+3. a **digital receiver** with demodulator and demapper.
 
 ## My Contribution
 This project appears to be an individual MATLAB laboratory exercise. From the uploaded files, my contribution clearly included implementing the **mapping stage** of the transmitter and testing the conversion of random bit streams into symbol streams for multiple signalling alphabets.
@@ -38,7 +38,7 @@ The laboratory brief defines the communication model using MATLAB simulation par
 - bit period `Tb`
 - symbol period `Ts`
 - number of bits and symbols
-- and the one-sided noise spectral density `N0`. :contentReference[oaicite:6]{index=6}
+- and the one-sided noise spectral density `N0`.
 
 The overall process described in the brief is:
 - generate transmitted bits
@@ -46,7 +46,7 @@ The overall process described in the brief is:
 - modulate them into a waveform
 - add AWGN
 - demodulate the received waveform
-- and demap the resulting symbols back into bits. :contentReference[oaicite:7]{index=7}
+- and demap the resulting symbols back into bits.
 
 This makes the lab a good introduction to the full digital communication chain rather than a standalone coding exercise.
 
@@ -54,7 +54,7 @@ This makes the lab a good introduction to the full digital communication chain r
 The lab brief defines the three signalling alphabets as:
 - **Binary unipolar:** \(A = \{0,1\}\)
 - **Binary polar:** \(A = \{-1,1\}\)
-- **Quaternary:** \(A = \{-3,-1,1,3\}\). :contentReference[oaicite:8]{index=8}
+- **Quaternary:** \(A = \{-3,-1,1,3\}\).
 
 These schemes differ in how many bits are represented per symbol and in how much separation there is between symbol amplitudes. That makes them ideal for comparing trade-offs between spectral efficiency and noise robustness.
 
@@ -76,7 +76,7 @@ The mapper implementation closely follows the algorithm given in the lab brief, 
 - initialise `tx_symbols`
 - reshape the bit stream into a matrix of size  
   **number of symbols × bits per symbol**
-- and use the decimal value of each bit group to select the correct symbol from the alphabet. :contentReference[oaicite:10]{index=10}
+- and use the decimal value of each bit group to select the correct symbol from the alphabet.
 
 That makes this a good example of converting an algorithmic specification into functioning MATLAB code.
 
@@ -86,12 +86,12 @@ Although the uploaded MATLAB files mainly show the mapper stage, the laboratory 
 - **demodulation** using a matched rectangular pulse structure
 - **demapping**
 - constellation diagrams
-- and bit-error probability versus \(E_b/N_0\). :contentReference[oaicite:11]{index=11}
+- and bit-error probability versus \(E_b/N_0\).
 
 This broader context is important because it shows the mapper was not an isolated function; it was intended as one part of a full end-to-end communication model.
 
 ## Comparison of Signalling Schemes
-A central theme of the lab was comparing binary unipolar, binary polar, and quaternary transmission under the same \(E_b/N_0\). The brief explicitly notes that comparisons should be made on equal grounds and gives the expressions for the average energy per bit for each scheme. :contentReference[oaicite:12]{index=12}
+A central theme of the lab was comparing binary unipolar, binary polar, and quaternary transmission under the same \(E_b/N_0\). The brief explicitly notes that comparisons should be made on equal grounds and gives the expressions for the average energy per bit for each scheme.
 
 This is a strong conceptual point because it highlights a real communications engineering issue: different alphabets may look superficially better or worse, but fair comparison requires normalising the energy per bit.
 
@@ -117,7 +117,7 @@ This project demonstrates skills in:
 - **relating mathematical communication concepts to simulation code**. 
 
 ## What I Learned
-This project strengthened my understanding of the relationship between bits, symbols, and signalling schemes in digital communication systems. In particular, it showed me that even the mapper stage requires careful treatment of alphabet size, bit grouping, and symbol indexing. It also reinforced how communication theory is implemented in practice through simulation, where transmitter, channel, and receiver blocks can be modelled explicitly and compared under noise. :contentReference[oaicite:14]{index=14}
+This project strengthened my understanding of the relationship between bits, symbols, and signalling schemes in digital communication systems. In particular, it showed me that even the mapper stage requires careful treatment of alphabet size, bit grouping, and symbol indexing. It also reinforced how communication theory is implemented in practice through simulation, where transmitter, channel, and receiver blocks can be modelled explicitly and compared under noise.
 
 ## Repository Contents
 - `README.md` – project summary
