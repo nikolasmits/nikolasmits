@@ -34,6 +34,8 @@
   - [Schematic, PCB Design & Fabrication of an sEMG](https://github.com/nikolasmits/nikolasmits/tree/main/semg)
 - <b>Digital Power Supply</b>
   - [Design & Fabrication of a DPS subsystem](https://github.com/nikolasmits/nikolasmits/tree/main/dps)
+- <b>WombCare: Home Fetal Wellness Monitor (Silicon Labs IoT Smart Healthcare and Edge AI Challenge 2026)<b>
+  - [Carrier PCB and 3D printed enclosure for a belt worn ECG and fetal movement monitor](https://github.com/nikolasmits/nikolasmits/tree/main/wombcare)
 
 <h2> 🧠 Digital Design and Computer Architecture:</h2>
 
