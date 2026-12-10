@@ -84,7 +84,7 @@ Your accelerometer schematic shows:
 - interrupt lines
 - and pull-up resistors for the I2C bus,
 
-which indicates correct attention to practical digital sensor integration rather than just symbolic connection. The uploaded noise-vs-output-data-rate figure also shows awareness of the trade-off between bandwidth and noise in motion sensing, which is particularly relevant in movement analysis for exercise tracking. :
+which indicates correct attention to practical digital sensor integration rather than just symbolic connection.
 
 ## Biometric Sensing: MAX30102 Pulse Oximeter and Heart-Rate Sensor
 The wearable uses the **MAX30102** for optical heart-rate and blood-oxygen sensing. The datasheet describes it as an integrated pulse oximeter and heart-rate monitor module designed specifically for **wearable devices**, with:
@@ -131,7 +131,7 @@ The design includes:
 This satisfies the actuator requirement from the workshop guidance and also improves usability by giving the user a simple physical interaction point rather than requiring all control through software alone. :
 
 ## PCB Design
-The PCB work is one of the strongest parts of this project. The uploaded board views show:
+The board views show:
 - a compact rectangular form factor
 - routed top and bottom copper
 - dense mixed-signal placement
