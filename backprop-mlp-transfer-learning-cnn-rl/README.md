@@ -8,20 +8,20 @@ This project explored four core areas of machine learning in a robotics context:
 - **transfer learning with convolutional neural networks (CNNs)** for image classification
 - **tabular Q-learning** for path planning in a grid-world environment
 
-The work combined mathematical derivation, from-scratch implementation, model comparison, hyperparameter exploration, and reinforcement learning. The overall aim was not only to use machine learning tools, but to understand how these methods work at algorithmic level and how they can be applied to robotics-related decision making and perception tasks. :contentReference[oaicite:5]{index=5}
+The work combined mathematical derivation, from-scratch implementation, model comparison, hyperparameter exploration, and reinforcement learning. The overall aim was not only to use machine learning tools, but to understand how these methods work at algorithmic level and how they can be applied to robotics-related decision making and perception tasks. :
 
 ## Project Context
 This project was completed for **ELEC0144 – Machine Learning for Robotics**. The assignment required three major strands of work:
 
 - implementing **MLPs from scratch** to demonstrate understanding of backpropagation and optimisation
 - applying **transfer learning** using pre-trained CNNs to classify new image classes
-- writing a full **tabular Q-learning** implementation to learn an optimal path with maximum reward in a constrained environment. :contentReference[oaicite:6]{index=6}
+- writing a full **tabular Q-learning** implementation to learn an optimal path with maximum reward in a constrained environment. :
 
 The assignment was structured into four tasks:
 1. regression with a **1-3-1 MLP**
 2. classification with a **4-5-3-3 MLP**
 3. transfer learning with **AlexNet** and **GoogLeNet**
-4. path planning using **Q-learning**. :contentReference[oaicite:7]{index=7}
+4. path planning using **Q-learning**. :
 
 ## My Contribution
 This was a team coursework project, and my contribution focused on understanding and implementing the core learning algorithms, interpreting model behaviour, and helping connect theoretical derivations to practical results across the different tasks.
@@ -43,28 +43,28 @@ The first task required the derivation and implementation of backpropagation for
 - 3 hidden nodes with **tanh** activation
 - 1 linear output node
 
-The network was trained on noisy regression data and tested on unseen data. :contentReference[oaicite:8]{index=8}
+The network was trained on noisy regression data and tested on unseen data. :
 
 ### Technical Work
 The report derives both:
 - **forward propagation**
 - and **backpropagation using stochastic gradient descent (SGD)**
 
-for the network, beginning with one node and then generalising to the full layer structure. It then uses this derivation to implement a custom regression network from scratch. :contentReference[oaicite:9]{index=9}
+for the network, beginning with one node and then generalising to the full layer structure. It then uses this derivation to implement a custom regression network from scratch. :
 
 The report also compares this SGD implementation with **ADAM**, and further explores how changing:
 - the number of hidden layers or nodes
 - and the choice of activation functions, including **ReLU**
 
-affects performance. :contentReference[oaicite:10]{index=10}
+affects performance. :
 
 ### Key Results
 According to the report:
 - the custom SGD model produced a regression curve close to the expected target curve
 - **ADAM converged substantially faster** than SGD
-- and architecture/activation choices influenced both convergence and fit quality. :contentReference[oaicite:11]{index=11}
+- and architecture/activation choices influenced both convergence and fit quality. :
 
-The report notes that ADAM stabilised after roughly **5,000 epochs**, while SGD required roughly **22,000 epochs**, showing the benefit of adaptive learning rates and momentum-like behaviour in optimisation. :contentReference[oaicite:12]{index=12}
+The report notes that ADAM stabilised after roughly **5,000 epochs**, while SGD required roughly **22,000 epochs**, showing the benefit of adaptive learning rates and momentum-like behaviour in optimisation. :
 
 ## Task 2: Classification with a 4-5-3-3 MLP
 
@@ -73,19 +73,19 @@ The second task required deriving and implementing backpropagation for a **4-5-3
 - 4 input features
 - 5 nodes in the first hidden layer with **tanh**
 - 3 nodes in the second hidden layer with **tanh**
-- 3 output nodes for class prediction. :contentReference[oaicite:13]{index=13}
+- 3 output nodes for class prediction. :
 
 The data had to be preprocessed by:
 - converting the iris labels to numeric form
 - randomising sample order
-- and splitting the data into **70% training** and **30% validation**. :contentReference[oaicite:14]{index=14}
+- and splitting the data into **70% training** and **30% validation**. :
 
 ### Technical Work
 This part of the project included:
 - derivation of the classification backpropagation equations
 - a custom implementation of the network from scratch
 - comparison between **vanilla SGD**, **SGD with momentum**, and **ADAM**
-- and architecture exploration using TensorFlow/Keras. :contentReference[oaicite:15]{index=15}
+- and architecture exploration using TensorFlow/Keras. :
 
 The zip contents show a structured codebase for this task, including:
 - `nn.py`
@@ -93,13 +93,13 @@ The zip contents show a structured codebase for this task, including:
 - `sgd_momentum.py`
 - `adam.py`
 - `pre_processing.py`
-- and plotting scripts, which indicates a relatively modular implementation rather than a single monolithic notebook. :contentReference[oaicite:16]{index=16}
+- and plotting scripts, which indicates a relatively modular implementation rather than a single monolithic notebook. :
 
 ### Key Results
 The report shows that the classification experiments compared different architectures and activations, including wider, deeper, and ReLU-based variants. It reports that:
 - the **smaller 4-3-3 network** performed surprisingly well
 - deeper models did not necessarily improve generalisation on Iris
-- and **ReLU underperformed** compared with tanh in this small dataset setting, likely because of instability and inactive neurons. :contentReference[oaicite:17]{index=17}
+- and **ReLU underperformed** compared with tanh in this small dataset setting, likely because of instability and inactive neurons. :
 
 This is a valuable result because it shows that stronger performance does not automatically come from adding complexity; architecture must match dataset size and structure.
 
@@ -113,19 +113,19 @@ The third task required transfer learning on a custom fruit image dataset with *
 - mangosteen
 - mango
 
-with **15 images per class**, giving **75 total images**, resized to **227 × 227 × 3**. :contentReference[oaicite:18]{index=18}
+with **15 images per class**, giving **75 total images**, resized to **227 × 227 × 3**. :
 
 The assignment required using:
 - **AlexNet**
 - and **GoogLeNet**
 
-with a **70% / 30%** training-validation split, and discussing how different learning parameters affected the outcome. :contentReference[oaicite:19]{index=19}
+with a **70% / 30%** training-validation split, and discussing how different learning parameters affected the outcome. :
 
 ### Technical Work
 The report explains that both pre-trained networks were adapted by:
 - keeping the original convolutional feature extraction layers
 - replacing the final classification layer to output **5 classes**
-- and fine-tuning the models on the fruit dataset. :contentReference[oaicite:20]{index=20}
+- and fine-tuning the models on the fruit dataset. :
 
 The repository contents support this clearly:
 - `task_3_b.ipynb`
@@ -133,19 +133,19 @@ The repository contents support this clearly:
 - `task_3_d_alexnet.ipynb`
 - `task_3_d_googlenet.ipynb`
 - tuning result CSV files
-- and graph-generation scripts. :contentReference[oaicite:21]{index=21}
+- and graph-generation scripts. :
 
 ### Key Results
 The report shows that **GoogLeNet outperformed AlexNet** on this fruit classification task:
 - **AlexNet** reached a stable validation accuracy of **73.91%**
-- **GoogLeNet** achieved a peak validation accuracy of **91.30%** and finished at **86.96%**. :contentReference[oaicite:22]{index=22}
+- **GoogLeNet** achieved a peak validation accuracy of **91.30%** and finished at **86.96%**. :
 
-The report attributes this to GoogLeNet’s more advanced architecture and stronger feature extraction ability. It also notes that GoogLeNet handled visually similar fruit classes more effectively, while AlexNet showed more confusion between visually similar pairs such as mango and papaya. :contentReference[oaicite:23]{index=23}
+The report attributes this to GoogLeNet’s more advanced architecture and stronger feature extraction ability. It also notes that GoogLeNet handled visually similar fruit classes more effectively, while AlexNet showed more confusion between visually similar pairs such as mango and papaya. :
 
 The hyperparameter analysis also showed:
 - AlexNet was more sensitive to optimiser and learning rate choice
 - GoogLeNet was more robust across parameter combinations
-- and Adam gave smoother, more stable learning curves, while SGD often showed faster initial gains but more variance. :contentReference[oaicite:24]{index=24}
+- and Adam gave smoother, more stable learning curves, while SGD often showed faster initial gains but more variance. :
 
 ## Task 4: Reinforcement Learning with Tabular Q-Learning
 
@@ -154,7 +154,7 @@ The final task required implementing **tabular Q-learning** in a grid-world envi
 - a **+10 terminal reward** at cell 12
 - a **−10 terminal penalty** at cell 8
 - an **obstacle** at cell 6
-- and a **living reward of −1 per step**. :contentReference[oaicite:25]{index=25}
+- and a **living reward of −1 per step**. :
 
 The agent could take four actions:
 - up
@@ -162,7 +162,7 @@ The agent could take four actions:
 - down
 - left
 
-and was not allowed to leave the grid or enter the obstacle. :contentReference[oaicite:26]{index=26}
+and was not allowed to leave the grid or enter the obstacle. :
 
 ### Technical Work
 The report presents the Q-learning setup using:
@@ -170,9 +170,9 @@ The report presents the Q-learning setup using:
 - iterative Bellman-style Q-updates
 - a learning rate
 - a discount factor
-- and an **epsilon-greedy** exploration strategy with decay. :contentReference[oaicite:27]{index=27}
+- and an **epsilon-greedy** exploration strategy with decay. :
 
-It also explains and works through the **first three iterations** of the first episodes in detail, showing how rewards, invalid moves, and future action values influence the Q-table updates. :contentReference[oaicite:28]{index=28}
+It also explains and works through the **first three iterations** of the first episodes in detail, showing how rewards, invalid moves, and future action values influence the Q-table updates. :
 
 ### Key Results
 This task demonstrates the reinforcement learning side of the project:
@@ -180,7 +180,7 @@ This task demonstrates the reinforcement learning side of the project:
 - updates Q-values through repeated interaction
 - and gradually learns the best action for each state.
 
-This is especially valuable from a robotics perspective because it links machine learning to **decision making and path planning**, not just function approximation or image classification. :contentReference[oaicite:29]{index=29}
+This is especially valuable from a robotics perspective because it links machine learning to **decision making and path planning**, not just function approximation or image classification. :
 
 ## Engineering and Technical Skills Demonstrated
 This project demonstrates skills in:
