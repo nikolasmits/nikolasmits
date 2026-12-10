@@ -85,9 +85,6 @@ The tool-changing system achieved:
 
 This is a particularly strong result because it shows that the active docking architecture was not just designed conceptually, but validated experimentally under repeated operation.
 
-## End-Effector and Wrist Subsystem
-This was my main contribution and one of the strongest technical parts of the project.
-
 ### End-effector selection
 Several end-effector strategies were compared, including:
 - **electromagnetic grippers**
