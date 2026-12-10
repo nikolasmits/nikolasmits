@@ -19,31 +19,31 @@ This was completed for **ELEC0028 Advanced Digital Design**. The coursework requ
 - immediate versions such as `addi`, `ori`, `andi`, `slli`, `srli`, `slti`
 - memory operations `lw` and `sw`
 - branch instructions `beq`, `bne`, `blt`, `bge`
-- and jump / upper-immediate instructions `jal`, `jalr`, `lui`. :contentReference[oaicite:3]{index=3}
+- and jump / upper-immediate instructions `jal`, `jalr`, `lui`. :
 
 The brief also required sub-block implementation, testbench-based simulation, full CPU integration, and assembly programming tasks such as:
 - counting the number of 1s in an input byte
-- and multiplying two bytes using shift-and-add. :contentReference[oaicite:4]{index=4}
+- and multiplying two bytes using shift-and-add. :
 
 ## My Contribution
-This project appears to be an individual coursework submission, and the uploaded report presents the work as your own implementation. My contribution included:
+This projectise an individual coursework submission, and the uploaded report presents the work as your own implementation. My contribution included:
 - completing the missing SystemVerilog modules for the processor
 - defining and validating control signals
 - implementing the immediate extension logic
 - implementing the ALU behaviour
 - integrating the top-level `risc_v` CPU
 - writing and running testbenches
-- and writing RISC-V assembly test programs to verify correct processor operation. :contentReference[oaicite:5]{index=5}
+- and writing RISC-V assembly test programs to verify correct processor operation. :
 
 ## CPU Architecture
-The provided coursework architecture is a **single-cycle RISC-V microarchitecture**, meaning each instruction is executed in one clock cycle rather than being pipelined. The processor datapath includes:
+The coursework architecture is a **single-cycle RISC-V microarchitecture**, meaning each instruction is executed in one clock cycle rather than being pipelined. The processor datapath includes:
 - program counter logic
 - instruction memory
 - control unit
 - register file
 - immediate extension unit
 - ALU
-- and data memory with memory-mapped I/O. :contentReference[oaicite:6]{index=6}
+- and data memory with memory-mapped I/O. :
 
 The coursework brief explicitly maps the required sub-blocks to SystemVerilog module names:
 - `program_counter`
@@ -52,7 +52,7 @@ The coursework brief explicitly maps the required sub-blocks to SystemVerilog mo
 - `reg_file`
 - `extend`
 - `alu`
-- `data_memory_and_io`. :contentReference[oaicite:7]{index=7}
+- `data_memory_and_io`. :
 
 This is a strong project because it required understanding how all these modules interact at system level, not just how each works individually.
 
@@ -64,9 +64,9 @@ One of the core parts of the CPU was the **control unit**, which generates contr
 - `ALUSrc`
 - `RegWrite`
 - `ALUControl`
-- and `ImmSrc`. :contentReference[oaicite:8]{index=8}
+- and `ImmSrc`. :
 
-The report includes a completed control-signal table for all supported instructions, showing how the CPU distinguishes between R-type, I-type, memory, branch, and jump operations. That is a particularly strong part of the project because it reflects a real understanding of how instruction format, opcode, `funct3`, and `funct7` fields map into hardware control behaviour. :contentReference[oaicite:9]{index=9}
+The report includes a completed control-signal table for all supported instructions, showing how the CPU distinguishes between R-type, I-type, memory, branch, and jump operations. That is a particularly strong part of the project because it reflects a real understanding of how instruction format, opcode, `funct3`, and `funct7` fields map into hardware control behaviour. :
 
 ## Immediate Extension Unit
 The `extend` module sign-extends or constructs immediates for different instruction formats:
@@ -89,7 +89,7 @@ The uploaded report shows that the ALU uses a compact control structure where bi
 - arithmetic mode
 - logic mode
 - shift direction
-- and the final operation selection. The ALU testbench then verifies each class of operation with specific inputs and expected outputs. :contentReference[oaicite:11]{index=11}
+- and the final operation selection. The ALU testbench then verifies each class of operation with specific inputs and expected outputs. :
 
 This is a strong example of translating an architectural block diagram into real HDL logic and then validating it properly.
 
@@ -97,13 +97,13 @@ This is a strong example of translating an architectural block diagram into real
 The `program_counter` module handles:
 - normal sequential execution via `PC + 4`
 - branch targets
-- and jump behaviour. :contentReference[oaicite:12]{index=12}
+- and jump behaviour. :
 
 The coursework brief also explains that:
 - the PC resets to `0x00000000`
 - instruction memory is byte-addressable
 - data memory is byte-addressable
-- and memory-mapped I/O is used for interaction between CPU and external input/output. :contentReference[oaicite:13]{index=13}
+- and memory-mapped I/O is used for interaction between CPU and external input/output. :
 
 This memory-mapped I/O feature is important because it lets the CPU communicate with `CPUIn` and `CPUOut` through specific addresses, making the processor testable in simulation.
 
@@ -115,12 +115,12 @@ After completing the submodules, the full `risc_v` top-level module was built by
 - ALU execution
 - data memory / I/O access
 - write-back selection
-- and PC update logic. :contentReference[oaicite:14]{index=14}
+- and PC update logic. :
 
 The report shows that:
 - branch targets and jump targets were computed
 - `ResultSrc` selected between immediate, ALU result, data memory, and `PC + 4`
-- and the full CPU was exercised in simulation through a dedicated `risc_v_tb`. :contentReference[oaicite:15]{index=15}
+- and the full CPU was exercised in simulation through a dedicated `risc_v_tb`. :
 
 That full integration step is one of the strongest parts of the project, because it turns separate modules into a functioning processor.
 
@@ -130,7 +130,7 @@ A major strength of this project is the use of **testbenches** to verify individ
 - extend
 - control unit
 - ALU
-- and the complete `risc_v` processor. :contentReference[oaicite:16]{index=16}
+- and the complete `risc_v` processor. :
 
 The simulations were evaluated in:
 - terminal text output
@@ -155,9 +155,9 @@ The coursework required running a machine-code test program that exercised the s
 - `blt`
 - `bge`
 - `jal`
-- and `jalr`. :contentReference[oaicite:18]{index=18}
+- and `jalr`. :
 
-The report’s simulation results show that the processor stepped through these instructions and updated `CPUOut` via memory-mapped I/O at the correct stages, confirming functional operation of the implemented CPU. :contentReference[oaicite:19]{index=19}
+The report’s simulation results show that the processor stepped through these instructions and updated `CPUOut` via memory-mapped I/O at the correct stages, confirming functional operation of the implemented CPU. :
 
 ## Assembly Programming Tasks
 The project also included writing RISC-V assembly programs, which is a major strength because it links ISA-level software with the custom hardware.
@@ -168,12 +168,12 @@ The coursework required an assembly program that:
 - counts the number of 1 bits in the least significant byte
 - and writes the result to `CPUOut`. :contentReference[oaicite:20]{index=20}
 
-You uploaded the machine-code listing for this program, showing that the task was implemented and prepared for processor simulation. :contentReference[oaicite:21]{index=21}
+You uploaded the machine-code listing for this program, showing that the task was implemented and prepared for processor simulation. :
 
 ### Program 2: Multiply two bytes using shift-and-add
-The second assembly task required implementing multiplication in software using the shift-and-add algorithm, since the chosen RV32I subset does not include a dedicated multiply instruction. :contentReference[oaicite:22]{index=22}
+The second assembly task required implementing multiplication in software using the shift-and-add algorithm, since the chosen RV32I subset does not include a dedicated multiply instruction. :
 
-You also uploaded the machine-code listing for this multiplication program, which shows the shift, test, and accumulate structure expected from the algorithm. :contentReference[oaicite:23]{index=23}
+You also uploaded the machine-code listing for this multiplication program, which shows the shift, test, and accumulate structure expected from the algorithm. :
 
 This is particularly strong for your portfolio because it shows understanding of both:
 - hardware datapath constraints
