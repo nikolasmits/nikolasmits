@@ -36,7 +36,7 @@ This wearable satisfies those requirements through:
 - and LED-based user feedback. :
 
 ## My Contribution
-This project appears to be an individual hardware design project, and the uploaded report is written in first person around your own design decisions. The work demonstrates my ability to take a product idea from system requirements to a manufacturable PCB implementation.
+This project was an individual hardware design project. The work demonstrates my ability to take a product idea from system requirements to a manufacturable PCB implementation.
 
 My contribution included:
 - defining the wearable’s hardware objectives
