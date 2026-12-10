@@ -15,13 +15,13 @@ This was a team project based on a formal engineering design brief. The brief re
 - **CPU** at approximately 5 V
 - **RAM**
 - **flash memory** at approximately 12 V
-- and **sensors** at approximately 5 V. :contentReference[oaicite:2]{index=2}
+- and **sensors** at approximately 5 V.
 
 The required output ranges and maximum currents were defined in the brief:
 - CPU: **4.7–5.3 V**, max **12 mA**
 - RAM: **4.5–5.5 V**, max **3 mA**
 - FLASH memory: **11.2–12.8 V**, max **20 mA**
-- Sensors: **4.85–5.15 V**, max **5 mA**. :contentReference[oaicite:3]{index=3}
+- Sensors: **4.85–5.15 V**, max **5 mA**.
 
 The brief also imposed strict implementation rules:
 - **double-sided PCB**
@@ -29,7 +29,7 @@ The brief also imposed strict implementation rules:
 - **5 cm × 5 cm square board**
 - **minimum 0.4 mm track width**
 - **minimum 0.4 mm spacing**
-- and only a limited set of approved ICs including **MC33063AD**, **UA723CD**, **TL317CD**, and fixed regulators. :contentReference[oaicite:4]{index=4}
+- and only a limited set of approved ICs including **MC33063AD**, **UA723CD**, **TL317CD**, and fixed regulators.
 
 ## My Contribution
 My contribution focused on the **circuit design, simulation, and PCB implementation** of the supply. This included:
@@ -42,7 +42,7 @@ My contribution focused on the **circuit design, simulation, and PCB implementat
 This project strengthened my ability to work from system requirements rather than starting from a ready-made circuit.
 
 ## Design Problem
-The key challenge in this project was that the board had to generate **both 5 V and 12 V outputs** from a **single input voltage**, and the input voltage was **not allowed to be close to either output voltage**. The brief defines “close” as within **±10%** of either 5 V or 12 V. :contentReference[oaicite:5]{index=5}
+The key challenge in this project was that the board had to generate **both 5 V and 12 V outputs** from a **single input voltage**, and the input voltage was **not allowed to be close to either output voltage**. The brief defines “close” as within **±10%** of either 5 V or 12 V.
 
 That makes the problem more interesting than a standard regulator design:
 - the input cannot simply be 5 V or 12 V
@@ -87,7 +87,7 @@ This is especially relevant because the project brief required strict PCB rules 
 - **5 cm × 5 cm board area**
 - **top-side components only**
 - fixed via and pad sizes
-- and minimum routing clearances. :contentReference[oaicite:6]{index=6}
+- and minimum routing clearances.
 
 Designing under those constraints is a good demonstration of practical PCB engineering rather than unconstrained schematic-only work.
 
@@ -100,7 +100,7 @@ One of the best things about this project is that it was not defined only by the
 - manufacturing and test procedures
 - verification results
 - design data
-- and costing for manufacture at different scales. :contentReference[oaicite:7]{index=7}
+- and costing for manufacture at different scales.
 
 Even if your portfolio repository focuses mostly on the circuit and PCB, this context makes the project sound much more professional because it shows you were working within a full engineering development process.
 
@@ -108,7 +108,7 @@ Even if your portfolio repository focuses mostly on the circuit and PCB, this co
 The brief explicitly rewarded teams for:
 - keeping consumable cost low
 - maintaining output stability
-- and achieving **power efficiency above 60%** under the stated loading conditions. :contentReference[oaicite:8]{index=8}
+- and achieving **power efficiency above 60%** under the stated loading conditions.
 
 This is important because it means the project was not only about “making the voltages appear,” but about making technically and economically sensible design choices. That is highly relevant to real electronics design work.
 
@@ -135,10 +135,10 @@ This project demonstrates skills in:
 - **design-for-manufacture**
 - **performance verification**
 - **cost and efficiency trade-off analysis**
-- **working to formal engineering specifications**. :contentReference[oaicite:9]{index=9}
+- **working to formal engineering specifications**.
 
 ## What I Learned
-This project strengthened my understanding of how power-supply design is shaped by system requirements rather than only by circuit theory. In particular, it showed me how output tolerance, input constraints, efficiency, cost, and PCB manufacturability all influence topology choice and implementation. It also reinforced the importance of validating a supply in simulation before moving to layout and fabrication. :contentReference[oaicite:10]{index=10}
+This project strengthened my understanding of how power-supply design is shaped by system requirements rather than only by circuit theory. In particular, it showed me how output tolerance, input constraints, efficiency, cost, and PCB manufacturability all influence topology choice and implementation. It also reinforced the importance of validating a supply in simulation before moving to layout and fabrication.
 
 ## Repository Contents
 - `README.md` – project summary
